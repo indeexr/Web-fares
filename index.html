@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fares Al-Wsabi | Official Site</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        :root {
+            --gold: #d4af37;
+            --dark-bg: #121417;
+            --card-bg: #1e2227;
+            --light-status: #444;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Arial', sans-serif; }
+
+        body {
+            background-color: var(--dark-bg);
+            color: #eee;
+            transition: 0.5s;
+            overflow-x: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- تصميم المصباح المودرن --- */
+        .lamp-section {
+            position: absolute;
+            top: 5%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            z-index: 100;
+        }
+
+        .lamp-shade {
+            width: 120px;
+            height: 80px;
+            background: #333;
+            border-radius: 60px 60px 0 0; /* مثل الصورة بالضبط */
+            transition: 0.4s;
+            position: relative;
+        }
+
+        .lamp-shade.on {
+            background: var(--gold);
+            box-shadow: 0 0 100px var(--gold);
+        }
+
+        .lamp-pole {
+            width: 6px;
+            height: 100px;
+            background: #222;
+        }
+
+        .lamp-base {
+            width: 80px;
+            height: 10px;
+            background: #222;
+            border-radius: 5px;
+        }
+
+        .pull-chain {
+            width: 2px;
+            height: 40px;
+            background: #555;
+            position: absolute;
+            right: 30px;
+            top: 80px;
+        }
+
+        .pull-chain::after {
+            content: '';
+            width: 12px;
+            height: 12px;
+            background: #777;
+            border-radius: 50%;
+            position: absolute;
+            bottom: -6px;
+            left: -5px;
+        }
+
+        /* --- بطاقة الدخول --- */
+        .container {
+            width: 90%;
+            max-width: 400px;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+            text-align: center;
+            display: none; /* مخفي حتى يشتغل الضوء */
+            margin-top: 200px;
+        }
+
+        .container.active { display: block; animation: slideUp 0.5s ease; }
+
+        @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 10px 0;
+            background: #121417;
+            border: 1px solid #333;
+            color: #fff;
+            border-radius: 12px;
+            outline: none;
+            text-align: center;
+        }
+
+        button {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, var(--gold), #b8860b);
+            border: none;
+            color: #000;
+            font-weight: bold;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-size: 1.1rem;
+        }
+
+        .links { margin-top: 15px; font-size: 0.9rem; color: var(--gold); cursor: pointer; }
+
+        /* --- واجهة الموقع الرئيسية --- */
+        #main-site {
+            display: none;
+            width: 100%;
+            padding: 40px 20px;
+            max-width: 800px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            border-right: 5px solid var(--gold);
+        }
+
+        .welcome-title { color: var(--gold); font-size: 2.5rem; text-align: center; margin-bottom: 30px; }
+        
+        .social-btn {
+            display: block;
+            padding: 15px;
+            background: #121417;
+            color: white;
+            text-decoration: none;
+            margin: 10px 0;
+            border-radius: 10px;
+            transition: 0.3s;
+        }
+        .social-btn:hover { background: var(--gold); color: black; }
+    </style>
+</head>
+<body>
+
+    <div class="lamp-section" onclick="toggleSwitch()">
+        <div class="lamp-shade" id="shade"></div>
+        <div class="pull-chain"></div>
+        <div class="lamp-pole"></div>
+        <div class="lamp-base"></div>
+        <p id="hint" style="margin-top: 10px; font-size: 0.8rem; color: #666;">اضغط المصباح لتسجيل الدخول</p>
+    </div>
+
+    <div class="container" id="auth-box">
+        <h2 id="form-title" style="color: var(--gold); margin-bottom: 20px;">تسجيل الدخول</h2>
+        
+        <div id="login-fields">
+            <input type="text" id="user-in" placeholder="اسم المستخدم">
+            <input type="password" id="pass-in" placeholder="كلمة المرور">
+            <button onclick="handleLogin()">دخول للموقع</button>
+            <p class="links" onclick="showReg()">لا تملك حساب؟ إنشاء واحد</p>
+        </div>
+
+        <div id="reg-fields" style="display: none;">
+            <input type="text" id="new-user" placeholder="اسم مستخدم جديد">
+            <input type="password" id="new-pass" placeholder="كلمة مرور قوية">
+            <button onclick="handleRegister()">تأكيد الحساب</button>
+            <p class="links" onclick="showLog()">لديك حساب؟ سجل دخولك</p>
+        </div>
+        
+        <p style="font-size: 0.7rem; color: #555; margin-top: 15px;">المطور: Fares Al-Wsabi</p>
+    </div>
+
+    <div id="main-site">
+        <h1 class="welcome-title">𝙛𝙖𝙧𝙚𝙨 𝙖𝙡𝙬𝙨𝙖𝙗𝙞</h1>
+        
+        <div class="card">
+            <h3>🛡️ الملف الشخصي</h3>
+            <p style="margin-top: 10px;">Name: Fares | Born: 2006</p>
+            <p>Major: Cyber Security & Web Protection</p>
+        </div>
+
+        <div class="card">
+            <h3>🔗 روابطي الرسمية</h3>
+            <a href="https://t.me/l_Q51" class="social-btn"><i class="fab fa-telegram"></i> قناة تهكير انستا</a>
+            <a href="https://t.me/E_X_3_T" class="social-btn"><i class="fas fa-mosque"></i> القناة الدينية</a>
+            <a href="https://t.me/l_Q5X" class="social-btn"><i class="fas fa-quote-right"></i> مبعثرات</a>
+        </div>
+
+        <div class="card">
+            <h3>💰 خدماتنا</h3>
+            <p>متوفر بيع أرقام وهمية (واتساب - تليجرام). للتواصل:</p>
+            <div style="margin-top: 15px;">
+                <a href="https://instagram.com/dd4_8" style="color: var(--gold); text-decoration: none;">Instagram: @dd4_8</a><br>
+                <a href="https://t.me/l_Q5I" style="color: var(--gold); text-decoration: none;">Telegram: @l_Q5I</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // مفتاح النور
+        function toggleSwitch() {
+            const shade = document.getElementById('shade');
+            const authBox = document.getElementById('auth-box');
+            const hint = document.getElementById('hint');
+            
+            shade.classList.toggle('on');
+            
+            if(shade.classList.contains('on')) {
+                authBox.classList.add('active');
+                hint.style.visibility = 'hidden';
+                document.body.style.backgroundColor = "#1c1f24";
+            } else {
+                authBox.classList.remove('active');
+                hint.style.visibility = 'visible';
+                document.body.style.backgroundColor = "#121417";
+            }
+        }
+
+        // تبديل الواجهات
+        function showReg() {
+            document.getElementById('login-fields').style.display = 'none';
+            document.getElementById('reg-fields').style.display = 'block';
+            document.getElementById('form-title').innerText = "إنشاء حساب";
+        }
+        function showLog() {
+            document.getElementById('reg-fields').style.display = 'none';
+            document.getElementById('login-fields').style.display = 'block';
+            document.getElementById('form-title').innerText = "تسجيل الدخول";
+        }
+
+        // نظام التسجيل
+        function handleRegister() {
+            const user = document.getElementById('new-user').value;
+            const pass = document.getElementById('new-pass').value;
+            if(!user || !pass) { alert("أدخل بياناتك كاملة!"); return; }
+            
+            localStorage.setItem('f_user', user);
+            localStorage.setItem('f_pass', pass);
+            alert("تم إنشاء حسابك يا وحش! سجل دخولك الآن.");
+            showLog();
+        }
+
+        // نظام الدخول
+        function handleLogin() {
+            const user = document.getElementById('user-in').value;
+            const pass = document.getElementById('pass-in').value;
+            
+            const savedU = localStorage.getItem('f_user');
+            const savedP = localStorage.getItem('f_pass');
+
+            // حساب تجريبي للاختبار (Admin)
+            if (user === "fares" && pass === "2006") {
+                enterSite();
+                return;
+            }
+
+            if (user === savedU && pass === savedP && user !== null) {
+                enterSite();
+            } else {
+                alert("البيانات خطأ! جرب يوزر: fares وباسورد: 2006");
+            }
+        }
+
+        function enterSite() {
+            document.getElementById('auth-box').style.display = 'none';
+            document.querySelector('.lamp-section').style.display = 'none';
+            document.getElementById('main-site').style.display = 'block';
+            document.body.style.alignItems = 'flex-start';
+            window.scrollTo(0,0);
+        }
+    </script>
+</body>
+</html>
